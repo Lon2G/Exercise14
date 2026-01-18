@@ -1,0 +1,53 @@
+<div style="padding: 20px;">
+  <h2>Product Category Management</h2>
+  
+  <table border="1" style="margin-bottom: 20px; border-collapse: collapse;">
+    <tr>
+      <td style="padding: 10px; border: 1px solid black;">
+        <label><strong>Ma Danh Muc:</strong> </label>
+        <input type="text" [(ngModel)]="categoryId" placeholder="cate1, cate2">
+      </td>
+      <td style="padding: 10px; border: 1px solid black;">
+        <label><strong>Ten Danh Muc:</strong> </label>
+        <input type="text" [(ngModel)]="categoryName" placeholder="nuoc ngot, Bia">
+      </td>
+    </tr>
+  </table>
+
+  <div style="margin-bottom: 20px;">
+    <button (click)="searchByCategory()" style="padding: 8px 16px; margin-right: 10px; cursor: pointer;">Search</button>
+    <button (click)="showAllCategories()" style="padding: 8px 16px; cursor: pointer;">Show All Categories</button>
+  </div>
+
+  <!-- Display current category info -->
+  <div *ngIf="currentCategory" style="margin-bottom: 15px;">
+    <h3>{{ currentCategory.Cateid }}</h3>
+    <h3>{{ currentCategory.CateName }}</h3>
+  </div>
+
+  <!-- Products Table -->
+  <table border="1" style="width: 100%; border-collapse: collapse;" *ngIf="products.length > 0">
+    <thead>
+      <tr style="background-color: #f0f0f0;">
+        <th style="padding: 10px; border: 1px solid black;">Ma San Pham</th>
+        <th style="padding: 10px; border: 1px solid black;">Ten San Pham</th>
+        <th style="padding: 10px; border: 1px solid black;">Gia San Pham</th>
+        <th style="padding: 10px; border: 1px solid black;">Picture</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td style="padding: 10px; border: 1px solid black;">{{ product.ProductId }}</td>
+        <td style="padding: 10px; border: 1px solid black;">{{ product.ProductName }}</td>
+        <td style="padding: 10px; border: 1px solid black;">{{ product.Price }}</td>
+        <td style="padding: 10px; border: 1px solid black; text-align: center;">
+          <img [src]="product.Image" [alt]="product.ProductName" style="width: 80px; height: 100px; object-fit: contain;">
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="products.length === 0 && (categoryId || categoryName)" style="margin-top: 20px; color: #666;">
+    <p>No products found. Please check category ID or name.</p>
+  </div>
+</div>
